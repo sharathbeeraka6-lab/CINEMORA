@@ -15,6 +15,7 @@
     <!-- Movie Data and Details Logic -->
     <script src="../js/data.js" defer></script>
     <script src="../js/movie-details.js" defer></script>
+    <script src="../js/ratings.js" defer></script>
 </head>
 
 <body>
@@ -135,6 +136,43 @@
             </p>
 
         </section>
+
+        <!-- MOVIE RATING SECTION -->
+
+        <section class="section container" id="rating">
+            <div class="rating-panel">
+                <span class="eyebrow">YOUR OPINION MATTERS</span>
+                <h2>Rate This Movie</h2>
+                <p class="rating-description">
+                    How would you rate your experience?
+                </p>
+                <div class="rating-stars"
+                role="group"
+                aria-label="Rate this movie from one to five stars">
+                <button type="button" class="rating-star"
+                    data-rating="1" aria-label="1 star">★</button>
+                    <button type="button" class="rating-star"
+                    data-rating="2" aria-label="2 stars">★</button>
+                    <button type="button" class="rating-star"
+                    data-rating="3" aria-label="3 stars">★</button>
+                    <button type="button" class="rating-star"
+                    data-rating="4" aria-label="4 stars">★</button>
+                    <button type="button" class="rating-star"
+                    data-rating="5" aria-label="5 stars">★</button>
+                </div>
+                <h3 id="ratingValue">Your rating: Not rated yet</h3>
+                <p id="ratingMessage" aria-live="polite">
+                     Select a star to rate this movie.
+                    </p>
+                    <button type="button"
+                    id="clearRating"
+                    class="rating-clear"
+                    hidden>
+                    Remove My Rating
+                </button>
+            </div>
+        </section>
+
 
 
         <!-- CAST -->
