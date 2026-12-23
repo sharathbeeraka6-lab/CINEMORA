@@ -460,3 +460,25 @@ a.movie-card {
     }
 
 }
+/* CINEMORA WATCHLIST BUTTON */
+
+.btn-watchlist {
+    padding: 12px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--accent-light);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-watchlist:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-watchlist.saved {
+    background: var(--accent);
+    color: white;
+}
