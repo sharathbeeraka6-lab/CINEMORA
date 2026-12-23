@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Movies | CINEMORA</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/movies-page.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="../index.html" class="logo">
+            CINEMORA<span>.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="movies.html" class="active">Movies</a>
+            <a href="events.html">Events</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <a href="../index.html" class="nav-button">
+            Discover
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- MOVIES HERO -->
+        <section class="catalog-hero container">
+
+            <span class="eyebrow">THE CINEMORA COLLECTION</span>
+
+            <h1>
+                Discover Your
+                <span>Next Favourite Movie.</span>
+            </h1>
+
+            <p>
+                Explore stories, discover new worlds
+                and find movies worth watching.
+            </p>
+
+        </section>
+
+
+        <!-- MOVIE CATALOG -->
+        <section class="section container">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">EXPLORE OUR LIBRARY</span>
+                    <h2>All Movies</h2>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="movie-toolbar">
+
+                <input
+                    type="search"
+                    id="catalogSearch"
+                    placeholder="Search movies, genres..."
+                    aria-label="Search movies"
+                >
+
+                <select id="catalogGenre"
+                        aria-label="Filter movies by genre">
+
+                    <option value="">All Genres</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Animation">Animation</option>
+
+                </select>
+
+            </div>
+
+
+            <p id="catalogCount" class="movie-count"></p>
+
+
+            <!-- MOVIES GENERATED USING JAVASCRIPT -->
+            <div class="movie-grid" id="catalogGrid">
+
+            </div>
+
+
+            <p id="catalogEmpty" class="empty-state" hidden>
+                No movies found. Try another search.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="../index.html" class="logo">
+            CINEMORA<span>.</span>
+        </a>
+
+        <p>Discover More. Experience More.</p>
+
+        <p class="copyright">
+            © 2026 CINEMORA. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
