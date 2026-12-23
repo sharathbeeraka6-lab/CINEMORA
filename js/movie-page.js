@@ -2,6 +2,7 @@
 /* =====================================
    CINEMORA - MOVIES CATALOG SYSTEM
 ===================================== */
+console.log("CINEMORA MOVIES PAGE JS STARTED");
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -192,3 +193,4 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("Movie catalog initialized successfully!");
 
 });
+
