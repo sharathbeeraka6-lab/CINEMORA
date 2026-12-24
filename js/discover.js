@@ -147,12 +147,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     card.appendChild(poster);
     card.appendChild(info);
-
-    return card;
-
-    card.appendChild(poster);
-    card.appendChild(info);
-
     return card;
   }
 

@@ -1,152 +1,109 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Global Discover | CINEMORA</title>
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
 
     <script src="../js/data.js" defer></script>
     <script src="../js/content-library.js" defer></script>
     <script src="../js/discover.js" defer></script>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <!-- NAVBAR -->
     <header class="navbar">
+      <a href="../index.html" class="logo"> CINEMORA<span>.</span> </a>
 
-        <a href="../index.html" class="logo">
-            CINEMORA<span>.</span>
-        </a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="discover.html" class="active">Discover</a>
+        <a href="movies.html">Movies</a>
+        <a href="profile.html">Profile</a>
+      </nav>
 
-        <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="discover.html" class="active">Discover</a>
-            <a href="movies.html">Movies</a>
-            <a href="profile.html">Profile</a>
-        </nav>
-
-        <a href="profile.html" class="nav-button">
-            My Profile
-        </a>
-
+      <a href="profile.html" class="nav-button"> My Profile </a>
     </header>
 
-
     <main>
+      <!-- HERO -->
+      <section class="catalog-hero container">
+        <span class="eyebrow"> YOUR GLOBAL ENTERTAINMENT HUB </span>
 
-        <!-- HERO -->
-        <section class="catalog-hero container">
+        <h1>
+          Every Movie.
+          <span>Every Anime. Every Story.</span>
+        </h1>
 
-            <span class="eyebrow">
-                YOUR GLOBAL ENTERTAINMENT HUB
-            </span>
+        <p>
+          Explore movies, anime, TV series and animation from around the world.
+        </p>
+      </section>
 
-            <h1>
-                Every Movie.
-                <span>Every Anime. Every Story.</span>
-            </h1>
+      <!-- GLOBAL DISCOVER -->
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EXPLORE EVERYTHING</span>
+            <h2>Global Discover</h2>
+          </div>
+        </div>
 
-            <p>
-                Explore movies, anime, TV series and animation
-                from around the world.
-            </p>
+        <!-- SEARCH -->
+        <div class="movie-toolbar">
+          <input
+            type="search"
+            id="globalSearch"
+            placeholder="Search movies, anime, series..."
+            aria-label="Search entertainment"
+          />
 
-        </section>
+          <!-- CONTENT FILTER -->
+          <select id="contentType">
+            <option value="all">All Content</option>
+            <option value="movie">Movies</option>
+            <option value="anime">Anime</option>
+            <option value="tv-series">TV Series</option>
+            <option value="animation">Animation</option>
+          </select>
 
+          <!-- GENRE FILTER -->
+          <select id="globalGenre">
+            <option value="">All Genres</option>
+            <option value="Action">Action</option>
+            <option value="Drama">Drama</option>
+            <option value="Romance">Romance</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+          </select>
+        </div>
 
-        <!-- GLOBAL DISCOVER -->
-        <section class="section container">
+        <!-- RESULT COUNT -->
+        <p id="globalCount" class="movie-count">Loading content...</p>
 
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">EXPLORE EVERYTHING</span>
-                    <h2>Global Discover</h2>
-                </div>
-            </div>
+        <!-- CONTENT CARDS -->
+        <div class="content-grid" id="globalGrid"></div>
 
-
-            <!-- SEARCH -->
-            <div class="movie-toolbar">
-
-                <input
-                    type="search"
-                    id="globalSearch"
-                    placeholder="Search movies, anime, series..."
-                    aria-label="Search entertainment"
-                >
-
-                <!-- CONTENT FILTER -->
-                <select id="contentType">
-
-                    <option value="all">All Content</option>
-                    <option value="movie">Movies</option>
-                    <option value="anime">Anime</option>
-                    <option value="tv-series">TV Series</option>
-                    <option value="animation">Animation</option>
-
-                </select>
-
-
-                <!-- GENRE FILTER -->
-                <select id="globalGenre">
-
-                    <option value="">All Genres</option>
-                    <option value="Action">Action</option>
-                    <option value="Drama">Drama</option>
-                    <option value="Romance">Romance</option>
-                    <option value="Fantasy">Fantasy</option>
-                    <option value="Adventure">Adventure</option>
-                    <option value="Sci-Fi">Sci-Fi</option>
-
-                </select>
-
-            </div>
-
-
-            <!-- RESULT COUNT -->
-            <p id="globalCount" class="movie-count">
-                Loading content...
-            </p>
-
-
-            <!-- CONTENT CARDS -->
-            <div class="content-grid" id="globalGrid">
-
-            </div>
-
-
-            <!-- EMPTY MESSAGE -->
-            <p id="globalEmpty" class="empty-state" hidden>
-                No results found. Try another search.
-            </p>
-
-        </section>
-
+        <!-- EMPTY MESSAGE -->
+        <p id="globalEmpty" class="empty-state" hidden>
+          No results found. Try another search.
+        </p>
+      </section>
     </main>
-
 
     <!-- FOOTER -->
     <footer class="footer">
+      <a href="../index.html" class="logo"> CINEMORA<span>.</span> </a>
 
-        <a href="../index.html" class="logo">
-            CINEMORA<span>.</span>
-        </a>
+      <p>Every Movie. Every Anime. Every Story.</p>
 
-        <p>Every Movie. Every Anime. Every Story.</p>
-
-        <p class="copyright">
-            © 2026 CINEMORA. All rights reserved.
-        </p>
-
+      <p class="copyright">© 2026 CINEMORA. All rights reserved.</p>
     </footer>
-
-</body>
+  </body>
 </html>
