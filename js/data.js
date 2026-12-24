@@ -55,7 +55,28 @@ const movies = {
             { name: "Hailee Steinfeld", character: "Gwen Stacy" },
             { name: "Oscar Isaac", character: "Miguel O'Hara" }
         ]
+    },
+    "rrr": {
+        title: "RRR",
+        year: "2022",
+        genre: "Action · Drama · Adventure",
+        language: "Telugu",
+        country: "India",
+        director: "S. S. Rajamouli",
+        tagline: "Rise. Roar. Revolt.",
+        description: "An epic fictional story about two revolutionaries.",
+        cast: [
+            {
+                name: "N. T. Rama Rao Jr.",
+                character: "Komaram Bheem"
+            },
+            {
+                name: "Ram Charan",
+                character: "Alluri Sitarama Raju"
+            }
+        ]
     }
 
 };
+
 
