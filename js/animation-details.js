@@ -2,7 +2,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // 1. Get animation ID from URL
 
   const params = new URLSearchParams(window.location.search);
-
   const animationId = params.get("animation");
 
   // 2. Access CINEMORA database
@@ -97,7 +96,23 @@ document.addEventListener("DOMContentLoaded", function () {
     updateWatchlistButton();
   });
 
-  // 7. INITIALIZE PAGE
+  // 7. RECENTLY VIEWED SYSTEM
+
+  if (window.CINEMORA_RECENTLY_VIEWED) {
+    const saved = window.CINEMORA_RECENTLY_VIEWED.add({
+      id: animation.id,
+      title: animation.title,
+      type: "animation",
+    });
+
+    if (saved) {
+      console.log("Animation added to Recently Viewed");
+    }
+  } else {
+    console.error("Recently Viewed system not loaded!");
+  }
+
+  // 8. INITIALIZE PAGE
 
   updateWatchlistButton();
 
