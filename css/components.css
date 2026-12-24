@@ -873,3 +873,61 @@ a.movie-card {
     }
 
 }
+
+
+
+/* CINEMORA TV SERIES SEASONS */
+
+.season-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.season-card {
+    padding: 20px 10px;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.season-card:hover,
+.season-card.active {
+    background: #302347;
+    border-color: var(--accent);
+    color: var(--accent-light);
+}
+
+.episode-panel {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.episode-panel > h2 {
+    margin-bottom: 18px;
+}
+
+.episode-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: var(--bg-card);
+    border-radius: 10px;
+}
+
+.episode-item p {
+    color: var(--accent-light);
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .season-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+

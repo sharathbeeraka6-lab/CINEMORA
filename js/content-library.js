@@ -104,7 +104,53 @@
 
 
     // Initial TV Series Library
-    const tvSeriesLibrary = [];
+const tvSeriesLibrary = [
+
+    {
+        id: "breaking-bad",
+        type: "tv-series",
+        title: "Breaking Bad",
+        year: 2008,
+        language: "English",
+        country: "United States",
+        genres: ["Crime", "Drama", "Thriller"],
+        creator: "Vince Gilligan",
+        studio: "AMC",
+        description: "A chemistry teacher enters the world of crime after a life-changing diagnosis.",
+        seasonCount: 5,
+
+        seasons: [
+            { number: 1, title: "Season 1" },
+            { number: 2, title: "Season 2" },
+            { number: 3, title: "Season 3" },
+            { number: 4, title: "Season 4" },
+            { number: 5, title: "Season 5" }
+        ]
+    },
+
+    {
+        id: "friends",
+        type: "tv-series",
+        title: "Friends",
+        year: 1994,
+        language: "English",
+        country: "United States",
+        genres: ["Comedy", "Romance"],
+        creator: "David Crane and Marta Kauffman",
+        studio: "Warner Bros. Television",
+        description: "The lives, friendships and relationships of six friends living in New York City.",
+        seasonCount: 10,
+
+        seasons: Array.from({ length: 10 }, function (_, index) {
+            return {
+                number: index + 1,
+                title: "Season " + (index + 1)
+            };
+        })
+    }
+
+];
+
 
 
     // Initial Animation Library
