@@ -1,139 +1,113 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Series Details | CINEMORA</title>
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
 
     <script src="../js/data.js" defer></script>
     <script src="../js/content-library.js" defer></script>
-    <script src="../js/series-details.js" defer></script>
     <script src="../js/watchlist.js" defer></script>
-    <script src="../js/animation-details.js" defer></script>
-</head>
+    <script src="../js/series-details.js" defer></script>
+  </head>
 
-<body>
+  <body>
+    <header class="navbar">
+      <a href="../index.html" class="logo"> CINEMORA<span>.</span> </a>
 
-<header class="navbar">
-
-    <a href="../index.html" class="logo">
-        CINEMORA<span>.</span>
-    </a>
-
-    <nav class="nav-links">
+      <nav class="nav-links">
         <a href="../index.html">Home</a>
         <a href="discover.html">Discover</a>
         <a href="movies.html">Movies</a>
         <a href="profile.html">Profile</a>
-    </nav>
+      </nav>
 
-    <a href="discover.html" class="nav-button">Discover More</a>
+      <a href="discover.html" class="nav-button">Discover More</a>
+    </header>
 
-</header>
+    <main>
+      <!-- SERIES DETAILS -->
 
-<main>
-
-    <!-- SERIES DETAILS -->
-
-    <section class="detail-hero container">
-
+      <section class="detail-hero container">
         <div class="detail-poster">
-
-            <div>
-                <span>CINEMORA SERIES COLLECTION</span>
-                <h2 id="seriesPosterTitle">Loading...</h2>
-            </div>
-
+          <div>
+            <span>CINEMORA SERIES COLLECTION</span>
+            <h2 id="seriesPosterTitle">Loading...</h2>
+          </div>
         </div>
 
         <div class="detail-content">
+          <span class="eyebrow">TELEVISION SERIES</span>
 
-            <span class="eyebrow">TELEVISION SERIES</span>
+          <h1 id="seriesTitle">Loading...</h1>
 
-            <h1 id="seriesTitle">Loading...</h1>
+          <div class="detail-meta">
+            <span id="seriesYear"></span>
+            <span id="seriesLanguage"></span>
+            <span id="seriesCountry"></span>
+          </div>
 
-            <div class="detail-meta">
-                <span id="seriesYear"></span>
-                <span id="seriesLanguage"></span>
-                <span id="seriesCountry"></span>
-            </div>
+          <p id="seriesGenres" class="eyebrow"></p>
 
-            <p id="seriesGenres" class="eyebrow"></p>
+          <p id="seriesDescription" class="detail-description"></p>
 
-            <p id="seriesDescription" class="detail-description"></p>
-
-            <div class="detail-facts">
-
-                <div>
-                    <span>CREATOR</span>
-                    <h3 id="seriesCreator"></h3>
-                </div>
-
-                <div>
-                    <span>STUDIO / NETWORK</span>
-                    <h3 id="seriesStudio"></h3>
-                </div>
-
-                <div>
-                    <span>TOTAL SEASONS</span>
-                    <h3 id="seasonCount"></h3>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- SEASONS -->
-
-    <section class="section container">
-
-        <div class="section-heading">
+          <div class="detail-facts">
             <div>
-                <span class="eyebrow">EXPLORE EPISODES</span>
-                <h2>Seasons</h2>
+              <span>CREATOR</span>
+              <h3 id="seriesCreator"></h3>
             </div>
+
+            <div>
+              <span>STUDIO / NETWORK</span>
+              <h3 id="seriesStudio"></h3>
+            </div>
+
+            <div>
+              <span>TOTAL SEASONS</span>
+              <h3 id="seasonCount"></h3>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="seriesWatchlistButton"
+            class="watchlist-button"
+          >
+            ♡ Add to Watchlist
+          </button>
+        </div>
+      </section>
+
+      <!-- SEASONS -->
+
+      <section class="section container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EXPLORE EPISODES</span>
+            <h2>Seasons</h2>
+          </div>
         </div>
 
         <div class="season-grid" id="seasonGrid"></div>
 
         <div class="episode-panel">
+          <h2 id="selectedSeason">Select a Season</h2>
 
-            <h2 id="selectedSeason">Select a Season</h2>
-
-            <div id="episodeList">
-                Select a season to view its information.
-            </div>
-
+          <div id="episodeList">Select a season to view its information.</div>
         </div>
+      </section>
+    </main>
 
-    </section>
+    <footer class="footer">
+      <a href="../index.html" class="logo"> CINEMORA<span>.</span> </a>
 
-</main>
+      <p>Every Movie. Every Anime. Every Story.</p>
 
-<footer class="footer">
-
-    <a href="../index.html" class="logo">
-        CINEMORA<span>.</span>
-    </a>
-
-    <p>Every Movie. Every Anime. Every Story.</p>
-
-    <p class="copyright">
-        © 2026 CINEMORA. All rights reserved.
-    </p>
-
-</footer>
-
-</body>
+      <p class="copyright">© 2026 CINEMORA. All rights reserved.</p>
+    </footer>
+  </body>
 </html>
-

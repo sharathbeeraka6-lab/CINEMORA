@@ -1,233 +1,203 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>CINEMORA | Movie Details</title>
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
 
     <!-- Movie Data and Details Logic -->
     <script src="../js/data.js" defer></script>
-    <script src="../js/movie-details.js" defer></script>
-    <script src="../js/ratings.js" defer></script>
+    <script src="../js/content-library.js" defer></script>
     <script src="../js/watchlist.js" defer></script>
-    <script src="../js/animation-details.js" defer></script>
-</head>
+    <script src="../js/ratings.js" defer></script>
+    <script src="../js/movie-details.js" defer></script>
+  </head>
 
-<body>
-
+  <body>
     <!-- NAVBAR -->
     <header class="navbar">
+      <a href="../index.html" class="logo"> CINEMORA<span>.</span> </a>
 
-        <a href="../index.html" class="logo">
-            CINEMORA<span>.</span>
-        </a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="profile.html">Profile</a>
+      </nav>
 
-        <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="movies.html">Movies</a>
-            <a href="events.html">Events</a>
-            <a href="reviews.html">Reviews</a>
-            <a href="profile.html">Profile</a>
-        </nav>
-
-        <a href="../index.html" class="nav-button">
-            Back to Discover
-        </a>
-
+      <a href="../index.html" class="nav-button"> Back to Discover </a>
     </header>
 
-
     <main>
+      <!-- MOVIE DETAILS HERO -->
+      <section class="detail-hero container">
+        <div class="detail-poster">
+          <div>
+            <span>CINEMORA FEATURED FILM</span>
 
-        <!-- MOVIE DETAILS HERO -->
-        <section class="detail-hero container">
+            <h2 id="posterTitle">Loading...</h2>
 
-            <div class="detail-poster">
+            <p id="posterTagline"></p>
+          </div>
+        </div>
 
-                <div>
-                    <span>CINEMORA FEATURED FILM</span>
+        <div class="detail-content">
+          <span class="eyebrow" id="movieGenres"> Loading... </span>
 
-                    <h2 id="posterTitle">Loading...</h2>
+          <h1 id="movieTitle">Loading...</h1>
 
-                    <p id="posterTagline"></p>
-                </div>
+          <div class="detail-meta">
+            <span id="movieYear"></span>
 
+            <span id="movieGenre"></span>
+          </div>
+
+          <p class="detail-description" id="movieDescription"></p>
+
+          <div class="detail-actions">
+            <a href="#reviews" class="btn-primary"> Read Reviews </a>
+
+            <a href="../index.html" class="btn-secondary"> Back to Movies </a>
+            <button
+              type="button"
+              class="btn-watchlist"
+              id="watchlistButton"
+              aria-pressed="false"
+            >
+              ♡ Add to Watchlist
+            </button>
+          </div>
+
+          <!-- MOVIE FACTS -->
+          <div class="detail-facts">
+            <div>
+              <span>DIRECTOR</span>
+              <h3 id="movieDirector"></h3>
             </div>
 
-
-            <div class="detail-content">
-
-                <span class="eyebrow" id="movieGenres">
-                    Loading...
-                </span>
-
-                <h1 id="movieTitle">Loading...</h1>
-
-                <div class="detail-meta">
-
-                    <span id="movieYear"></span>
-
-                    <span id="movieGenre"></span>
-
-                </div>
-
-                <p class="detail-description"
-                   id="movieDescription">
-                </p>
-
-                <div class="detail-actions">
-
-                    <a href="#reviews" class="btn-primary">
-                        Read Reviews
-                    </a>
-
-                    <a href="../index.html" class="btn-secondary">
-                        Back to Movies
-                    </a>
-                    <button type="button"
-                    class="btn-watchlist"
-                    id="watchlistButton"
-                    aria-pressed="false">
-                    ♡ Add to Watchlist
-                </button>
-
-                </div>
-
-
-                <!-- MOVIE FACTS -->
-                <div class="detail-facts">
-
-                    <div>
-                        <span>DIRECTOR</span>
-                        <h3 id="movieDirector"></h3>
-                    </div>
-
-                    <div>
-                        <span>RELEASE YEAR</span>
-                        <h3 id="factYear"></h3>
-                    </div>
-
-                    <div>
-                        <span>GENRE</span>
-                        <h3 id="factGenre"></h3>
-                    </div>
-
-                </div>
-
+            <div>
+              <span>RELEASE YEAR</span>
+              <h3 id="factYear"></h3>
             </div>
 
-        </section>
-
-
-        <!-- STORYLINE -->
-        <section class="section container">
-
-            <div class="section-heading">
-                <h2>About the Movie</h2>
+            <div>
+              <span>GENRE</span>
+              <h3 id="factGenre"></h3>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <p class="story-text" id="movieStoryline">
-                Loading movie story...
-            </p>
+      <!-- STORYLINE -->
+      <section class="section container">
+        <div class="section-heading">
+          <h2>About the Movie</h2>
+        </div>
 
-        </section>
+        <p class="story-text" id="movieStoryline">Loading movie story...</p>
+      </section>
 
-        <!-- MOVIE RATING SECTION -->
+      <!-- MOVIE RATING SECTION -->
 
-        <section class="section container" id="rating">
-            <div class="rating-panel">
-                <span class="eyebrow">YOUR OPINION MATTERS</span>
-                <h2>Rate This Movie</h2>
-                <p class="rating-description">
-                    How would you rate your experience?
-                </p>
-                <div class="rating-stars"
-                role="group"
-                aria-label="Rate this movie from one to five stars">
-                <button type="button" class="rating-star"
-                    data-rating="1" aria-label="1 star">★</button>
-                    <button type="button" class="rating-star"
-                    data-rating="2" aria-label="2 stars">★</button>
-                    <button type="button" class="rating-star"
-                    data-rating="3" aria-label="3 stars">★</button>
-                    <button type="button" class="rating-star"
-                    data-rating="4" aria-label="4 stars">★</button>
-                    <button type="button" class="rating-star"
-                    data-rating="5" aria-label="5 stars">★</button>
-                </div>
-                <h3 id="ratingValue">Your rating: Not rated yet</h3>
-                <p id="ratingMessage" aria-live="polite">
-                     Select a star to rate this movie.
-                    </p>
-                    <button type="button"
-                    id="clearRating"
-                    class="rating-clear"
-                    hidden>
-                    Remove My Rating
-                </button>
-            </div>
-        </section>
+      <section class="section container" id="rating">
+        <div class="rating-panel">
+          <span class="eyebrow">YOUR OPINION MATTERS</span>
+          <h2>Rate This Movie</h2>
+          <p class="rating-description">How would you rate your experience?</p>
+          <div
+            class="rating-stars"
+            role="group"
+            aria-label="Rate this movie from one to five stars"
+          >
+            <button
+              type="button"
+              class="rating-star"
+              data-rating="1"
+              aria-label="1 star"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="rating-star"
+              data-rating="2"
+              aria-label="2 stars"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="rating-star"
+              data-rating="3"
+              aria-label="3 stars"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="rating-star"
+              data-rating="4"
+              aria-label="4 stars"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              class="rating-star"
+              data-rating="5"
+              aria-label="5 stars"
+            >
+              ★
+            </button>
+          </div>
+          <h3 id="ratingValue">Your rating: Not rated yet</h3>
+          <p id="ratingMessage" aria-live="polite">
+            Select a star to rate this movie.
+          </p>
+          <button type="button" id="clearRating" class="rating-clear" hidden>
+            Remove My Rating
+          </button>
+        </div>
+      </section>
 
+      <!-- CAST -->
+      <section class="section container">
+        <div class="section-heading">
+          <h2>Cast & Crew</h2>
+        </div>
 
+        <div class="cast-grid" id="castGrid">
+          <!-- JavaScript will add cast members here -->
+        </div>
+      </section>
 
-        <!-- CAST -->
-        <section class="section container">
+      <!-- REVIEWS -->
+      <section class="section container" id="reviews">
+        <div class="section-heading">
+          <h2>Community Reviews</h2>
+        </div>
 
-            <div class="section-heading">
-                <h2>Cast & Crew</h2>
-            </div>
+        <div class="review-placeholder">
+          <h3>Share your movie experience.</h3>
 
-            <div class="cast-grid" id="castGrid">
-                <!-- JavaScript will add cast members here -->
-            </div>
-
-        </section>
-
-
-        <!-- REVIEWS -->
-        <section class="section container" id="reviews">
-
-            <div class="section-heading">
-                <h2>Community Reviews</h2>
-            </div>
-
-            <div class="review-placeholder">
-
-                <h3>Share your movie experience.</h3>
-
-                <p>
-                    Community reviews will appear here.
-                </p>
-
-            </div>
-
-        </section>
-
+          <p>Community reviews will appear here.</p>
+        </div>
+      </section>
     </main>
-
 
     <!-- FOOTER -->
     <footer class="footer">
+      <a href="../index.html" class="logo"> CINEMORA<span>.</span> </a>
 
-        <a href="../index.html" class="logo">
-            CINEMORA<span>.</span>
-        </a>
+      <p>Discover More. Experience More.</p>
 
-        <p>Discover More. Experience More.</p>
-
-        <p class="copyright">
-            © 2026 CINEMORA. All rights reserved.
-        </p>
-
+      <p class="copyright">© 2026 CINEMORA. All rights reserved.</p>
     </footer>
-
-</body>
+  </body>
 </html>
-
