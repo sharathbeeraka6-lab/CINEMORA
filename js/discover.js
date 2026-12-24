@@ -59,26 +59,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
     card.className = "content-card";
 
-    // Content poster placeholder
+    // CONTENT POSTER IMAGE
 
     const poster = document.createElement("div");
 
     poster.className = `content-poster type-${item.type}`;
 
-    // Content type badge
-
     const badge = document.createElement("span");
 
     badge.className = "content-badge";
-
     badge.textContent = item.type.replace("-", " ").toUpperCase();
 
-    // Poster title
+    const posterImage = document.createElement("img");
+
+    posterImage.className = "content-poster-image";
+    posterImage.alt = `${item.title} poster`;
+    posterImage.loading = "lazy";
+
+    if (item.poster) {
+      posterImage.src = item.poster;
+    } else {
+      poster.classList.add("poster-placeholder");
+    }
+
+    posterImage.onerror = function () {
+      posterImage.style.display = "none";
+      poster.classList.add("poster-placeholder");
+    };
 
     const posterTitle = document.createElement("h3");
 
     posterTitle.textContent = item.title;
 
+    poster.appendChild(posterImage);
     poster.appendChild(badge);
     poster.appendChild(posterTitle);
 

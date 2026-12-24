@@ -44,7 +44,8 @@
       description:
         "A young ninja dreams of becoming the strongest leader of his village.",
       cast: [],
-      poster: "",
+      poster:
+        "https://naruto-official.com/special/anime_gallery/anime-gallery1.webp",
     },
 
     {
@@ -59,7 +60,8 @@
       description:
         "Humanity struggles for survival in a world threatened by mysterious giants.",
       cast: [],
-      poster: "",
+      poster:
+        "https://aot-portal.com/wp/wp-content/uploads/2024/11/animation_tv_sf_img-scaled-1600x2259.webp",
     },
 
     {
@@ -91,7 +93,8 @@
       description:
         "Two teenagers experience a mysterious connection across time and distance.",
       cast: [],
-      poster: "",
+      poster:
+        "https://www.impawards.com/intl/japan/2016/posters/kimi_no_na_wa.jpg",
     },
   ];
 

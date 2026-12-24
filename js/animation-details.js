@@ -69,67 +69,35 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("animationStoryline").textContent =
     animation.description || "More information coming soon.";
 
-  // 6. Watchlist system
+  // 6. UNIVERSAL WATCHLIST SYSTEM
 
   const watchlistButton = document.getElementById("animationWatchlistButton");
 
-  const watchlistKey = "cinemora-watchlist";
-
-  // Get existing watchlist
-
-  function getWatchlist() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(watchlistKey) || "[]");
-
-      return Array.isArray(saved) ? saved : [];
-    } catch (error) {
-      console.error("Watchlist data error:", error);
-
-      return [];
-    }
-  }
-
-  // Update watchlist button
-
   function updateWatchlistButton() {
-    const watchlist = getWatchlist();
-
-    const exists = watchlist.some(function (item) {
-      return item.id === animation.id;
-    });
+    const exists = isInWatchlist(animation.id, "animation");
 
     watchlistButton.textContent = exists
       ? "♥ Remove from Watchlist"
       : "♡ Add to Watchlist";
   }
 
-  // Add or remove animation
-
   watchlistButton.addEventListener("click", function () {
-    let watchlist = getWatchlist();
-
-    const exists = watchlist.some(function (item) {
-      return item.id === animation.id;
-    });
+    const exists = isInWatchlist(animation.id, "animation");
 
     if (exists) {
-      watchlist = watchlist.filter(function (item) {
-        return item.id !== animation.id;
-      });
+      removeFromWatchlist(animation.id, "animation");
     } else {
-      watchlist.push({
+      addToWatchlist({
         id: animation.id,
         title: animation.title,
-        type: animation.type,
+        type: "animation",
       });
     }
-
-    localStorage.setItem(watchlistKey, JSON.stringify(watchlist));
 
     updateWatchlistButton();
   });
 
-  // 7. Initialize page
+  // 7. INITIALIZE PAGE
 
   updateWatchlistButton();
 

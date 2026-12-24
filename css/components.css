@@ -931,3 +931,113 @@ a.movie-card {
     }
 }
 
+
+/* CINEMORA POSTER SYSTEM */
+
+.content-poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #1c242d;
+    border-radius: 12px;
+}
+
+.content-poster-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.content-card:hover .content-poster-image {
+    transform: scale(1.06);
+}
+
+.content-poster .content-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+}
+
+.content-poster h3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 12px 14px;
+    margin: 0;
+    color: white;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    z-index: 1;
+}
+
+.content-poster.poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+
+/* CINEMORA COMPACT DISCOVER GRID */
+
+#globalGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.content-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.content-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    height: auto;
+    border-radius: 10px;
+}
+
+.content-poster-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.content-poster h3 {
+    font-size: 14px;
+    padding: 28px 10px 10px;
+}
+
+.content-info h3 {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.content-info p,
+.content-info span {
+    font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+    #globalGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    #globalGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 450px) {
+    #globalGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
