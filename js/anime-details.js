@@ -1,16 +1,17 @@
 /* =====================================
-   CINEMORA - ANIME DETAILS SYSTEM
+   CINEMORA 2.0
+   ANIME DETAILS + UNIVERSAL WATCHLIST
+   + RECENTLY VIEWED
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   console.log("CINEMORA Anime Details Started");
 
-  // Get Anime ID from URL
+  // 1. GET ANIME ID
   const params = new URLSearchParams(window.location.search);
-
   const animeId = params.get("anime");
 
-  // Get anime database
+  // 2. GET ANIME DATABASE
   const library = window.CINEMORA_CONTENT;
 
   if (!library) {
@@ -18,10 +19,9 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  // Find selected anime
+  // 3. FIND ANIME
   const anime = library.anime.find((item) => item.id === animeId);
 
-  // Handle invalid anime ID
   if (!anime) {
     document.querySelector("main").innerHTML = `
             <section class="container section">
@@ -29,14 +29,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 <a href="discover.html">Back to Discover</a>
             </section>
         `;
-
     return;
   }
 
-  // Update page title
+  // 4. BROWSER TITLE
   document.title = anime.title + " | CINEMORA";
 
-  // Helper function
+  // 5. UPDATE TEXT
   function updateText(id, value) {
     const element = document.getElementById(id);
 
@@ -45,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Display information
+  // 6. DISPLAY ANIME DETAILS
   updateText("animePosterTitle", anime.title);
   updateText("animeTitle", anime.title);
 
@@ -55,7 +54,10 @@ document.addEventListener("DOMContentLoaded", function () {
   updateText("animeLanguage", anime.language);
   updateText("animeCountry", anime.country);
 
-  updateText("animeGenres", anime.genres.join(" · "));
+  updateText(
+    "animeGenres",
+    Array.isArray(anime.genres) ? anime.genres.join(" · ") : anime.genres,
+  );
 
   updateText("animeDescription", anime.description);
   updateText("animeStoryline", anime.description);
@@ -68,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
     anime.tagline || "Discover this story on CINEMORA.",
   );
 
-  // Display characters
+  // 7. DISPLAY CHARACTERS
   const characterGrid = document.getElementById("animeCharacterGrid");
 
   if (characterGrid) {
@@ -79,11 +81,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (characters.length > 0) {
       characters.forEach(function (character) {
         const card = document.createElement("div");
-
         card.className = "cast-card";
 
         const name = document.createElement("h3");
-        name.textContent = character.name;
+        name.textContent = character.name || "Unknown";
 
         const role = document.createElement("p");
         role.textContent = character.role || "Character";
@@ -98,11 +99,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // UNIVERSAL WATCHLIST SYSTEM
-
+  // 8. UNIVERSAL WATCHLIST
   const button = document.getElementById("animeWatchlistButton");
 
   function updateButton() {
+    if (!button) return;
+
     const saved = isInWatchlist(anime.id, "anime");
 
     button.textContent = saved
@@ -122,17 +124,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (saved) {
         removeFromWatchlist(anime.id, "anime");
+
+        console.log("Anime removed from Watchlist");
       } else {
         addToWatchlist({
           id: anime.id,
           title: anime.title,
           type: "anime",
         });
+
+        console.log("Anime added to Watchlist");
       }
 
       updateButton();
     });
   }
 
-  console.log("CINEMORA Anime Details Loaded:", anime.title);
+  // 9. RECENTLY VIEWED
+  if (
+    window.CINEMORA_RECENTLY_VIEWED &&
+    typeof window.CINEMORA_RECENTLY_VIEWED.add === "function"
+  ) {
+    const saved = window.CINEMORA_RECENTLY_VIEWED.add({
+      id: anime.id,
+      title: anime.title,
+      type: "anime",
+    });
+
+    console.log(
+      saved
+        ? "Anime added to Recently Viewed"
+        : "Recently Viewed could not be saved",
+    );
+  } else {
+    console.error("Recently Viewed system not loaded!");
+  }
+
+  // 10. SUCCESS
+  console.log("--------------------------------");
+  console.log("Anime loaded successfully!");
+  console.log("Anime ID:", anime.id);
+  console.log("Title:", anime.title);
+  console.log("Universal Watchlist Ready!");
+  console.log("Recently Viewed Ready!");
+  console.log("--------------------------------");
 });

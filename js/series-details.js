@@ -1,6 +1,7 @@
 /* =====================================
    CINEMORA 2.0
    TV SERIES DETAILS + WATCHLIST
+   + RECENTLY VIEWED
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -103,7 +104,27 @@ document.addEventListener("DOMContentLoaded", function () {
     console.warn("Series Watchlist button not found!");
   }
 
-  // 8. DISPLAY SEASONS
+  // 8. RECENTLY VIEWED
+  if (
+    window.CINEMORA_RECENTLY_VIEWED &&
+    typeof window.CINEMORA_RECENTLY_VIEWED.add === "function"
+  ) {
+    const saved = window.CINEMORA_RECENTLY_VIEWED.add({
+      id: series.id,
+      title: series.title,
+      type: "tv-series",
+    });
+
+    console.log(
+      saved
+        ? "Series added to Recently Viewed"
+        : "Recently Viewed could not be saved",
+    );
+  } else {
+    console.error("Recently Viewed system not loaded!");
+  }
+
+  // 9. DISPLAY SEASONS
   const seasonGrid = document.getElementById("seasonGrid");
   const selectedSeason = document.getElementById("selectedSeason");
   const episodeList = document.getElementById("episodeList");
@@ -163,8 +184,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 9. SUCCESS
+  // 10. SUCCESS
+  console.log("--------------------------------");
   console.log("Series loaded:", series.title);
   console.log("Available seasons:", seasons.length);
   console.log("Universal Watchlist Ready!");
+  console.log("Recently Viewed Ready!");
+  console.log("--------------------------------");
 });
