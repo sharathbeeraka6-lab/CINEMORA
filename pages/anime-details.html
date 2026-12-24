@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anime Details | CINEMORA</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/content-library.js" defer></script>
+    <script src="../js/anime-details.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="../index.html" class="logo">
+        CINEMORA<span>.</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="movies.html">Movies</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+    <a href="discover.html" class="nav-button">Explore More</a>
+
+</header>
+
+<main>
+
+    <!-- ANIME DETAILS -->
+
+    <section class="detail-hero container">
+
+        <div class="detail-poster">
+            <div>
+                <span>CINEMORA ANIME COLLECTION</span>
+                <h2 id="animePosterTitle">Loading...</h2>
+                <p id="animeTagline"></p>
+            </div>
+        </div>
+
+        <div class="detail-content">
+
+            <span class="eyebrow" id="animeType">
+                ANIME
+            </span>
+
+            <h1 id="animeTitle">Loading...</h1>
+
+            <div class="detail-meta">
+                <span id="animeYear"></span>
+                <span id="animeLanguage"></span>
+                <span id="animeCountry"></span>
+            </div>
+
+            <p id="animeGenres" class="eyebrow"></p>
+
+            <p class="detail-description" id="animeDescription">
+                Loading anime information...
+            </p>
+
+            <div class="detail-facts">
+
+                <div>
+                    <span>CREATOR</span>
+                    <h3 id="animeCreator"></h3>
+                </div>
+
+                <div>
+                    <span>STUDIO</span>
+                    <h3 id="animeStudio"></h3>
+                </div>
+
+            </div>
+
+            <div class="detail-actions">
+
+                <button
+                    type="button"
+                    id="animeWatchlistButton"
+                    class="btn-watchlist">
+                    ♡ Add to Watchlist
+                </button>
+
+                <a href="discover.html" class="btn-secondary">
+                    Back to Discover
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHARACTERS -->
+
+    <section class="section container">
+
+        <div class="section-heading">
+            <h2>Main Characters</h2>
+        </div>
+
+        <div class="cast-grid" id="animeCharacterGrid"></div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section container">
+
+        <div class="section-heading">
+            <h2>About This Anime</h2>
+        </div>
+
+        <p class="story-text" id="animeStoryline"></p>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <a href="../index.html" class="logo">
+        CINEMORA<span>.</span>
+    </a>
+
+    <p>Every Movie. Every Anime. Every Story.</p>
+
+    <p class="copyright">
+        © 2026 CINEMORA. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
+

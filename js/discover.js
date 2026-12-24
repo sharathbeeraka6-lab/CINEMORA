@@ -152,7 +152,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
             info.appendChild(link);
 
-        } else {
+        } 
+        else if (item.type === "anime") {
+            
+            const link = document.createElement("a");
+
+            link.href =
+            `anime-details.html?anime=${encodeURIComponent(item.id)}`;
+
+            link.className = "watchlist-view";
+
+            link.textContent = "View Anime Details →";
+
+            info.appendChild(link);
+        }
+        else {
 
             const status = document.createElement("span");
 
