@@ -106,45 +106,36 @@ document.addEventListener("DOMContentLoaded", function () {
     info.appendChild(details);
     info.appendChild(language);
 
-    // Movie details link
+    // CONTENT DETAILS NAVIGATION
+
+    let detailsLink = document.createElement("a");
+
+    detailsLink.className = "watchlist-view";
 
     if (item.type === "movie") {
-      const link = document.createElement("a");
+      detailsLink.href = `movie-details.html?movie=${encodeURIComponent(item.id)}`;
 
-      link.href = `movie-details.html?movie=${encodeURIComponent(item.id)}`;
-
-      link.className = "watchlist-view";
-
-      link.textContent = "View Details →";
-
-      info.appendChild(link);
+      detailsLink.textContent = "View Details →";
     } else if (item.type === "anime") {
-      const link = document.createElement("a");
+      detailsLink.href = `anime-details.html?anime=${encodeURIComponent(item.id)}`;
 
-      link.href = `anime-details.html?anime=${encodeURIComponent(item.id)}`;
-
-      link.className = "watchlist-view";
-
-      link.textContent = "View Anime Details →";
-
-      info.appendChild(link);
+      detailsLink.textContent = "View Anime Details →";
     } else if (item.type === "tv-series") {
-      const link = document.createElement("a");
+      detailsLink.href = `series-details.html?series=${encodeURIComponent(item.id)}`;
 
-      link.href = `series-details.html?series=${encodeURIComponent(item.id)}`;
+      detailsLink.textContent = "View Series Details →";
+    } else if (item.type === "animation") {
+      detailsLink.href = `animation-details.html?animation=${encodeURIComponent(item.id)}`;
 
-      link.className = "watchlist-view";
-
-      link.textContent = "View Series Details →";
-
-      info.appendChild(link);
-    } else {
-      const status = document.createElement("span");
-
-      status.textContent = "Details coming soon";
-
-      info.appendChild(status);
+      detailsLink.textContent = "View Animation Details →";
     }
+
+    info.appendChild(detailsLink);
+
+    card.appendChild(poster);
+    card.appendChild(info);
+
+    return card;
 
     card.appendChild(poster);
     card.appendChild(info);
@@ -245,8 +236,8 @@ document.addEventListener("DOMContentLoaded", function () {
   console.log("Global Discover Ready!");
 
   console.log("Total content:", allContent.length);
-
   console.log("Movies:", library.movies.length);
-
   console.log("Anime:", library.anime.length);
+  console.log("TV Series:", library.tvSeries.length);
+  console.log("Animation:", library.animation.length);
 });
